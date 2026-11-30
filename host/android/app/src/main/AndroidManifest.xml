@@ -16,10 +16,11 @@
          `http:` to a named host needs app.json's `appTransportSecurity.allowsArbitraryLoads`, LLP 1030). A WebView (an
          `iframe`) follows the policy, which at targetSdk 36 refuses cleartext; no app asks for an `http:` frame here
          yet, so nothing in app.json changes it. -->
-    <!-- One APK for phones and TVs (LLP 1115.001.003 D1, D5): neither a touch screen nor the TV's leanback UI is
-         required, so it installs on both. -->
+    <!-- One APK for phones, TVs and watches (LLP 1115.001.003 D1, D5): the touch screen, the TV's leanback UI and
+         the watch form factor are each not required, so it installs on all three. -->
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
     <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.type.watch" android:required="false" />
     <!-- Back reaches the reader's OnBackInvokedCallback from Android 13 (ExactActivity.Back, LLP 1115.001 D6). Before
          Android 16 the platform calls it only when the app opts in; without this, Back on Android 13 to 15 finished
          the activity from any screen. -->

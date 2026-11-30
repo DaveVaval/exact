@@ -1,0 +1,3 @@
+test "it greets"
+  expect tree has "greeting"
+  expect text "greeting" == "Hello world"

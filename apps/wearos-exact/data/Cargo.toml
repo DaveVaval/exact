@@ -1,0 +1,20 @@
+# The app's data: the DataSource that answers app.contract's sources (docs/reference.md, "Rust data sources").
+# It is a member of the workspace exact2 generates from app.json, which also holds the host crates that link it.
+[package]
+name = "wearos-exact-data"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Wearos Exact's data source: none"
+publish = false
+workspace = "../.exact/shells"
+
+[lib]
+name = "wearos_exact_data"
+crate-type = ["rlib"]
+test = false
+bench = false
+
+[dependencies]
+exact-plan = { path = "../../../plan" }
+exact-runner = { path = "../../../runner" }

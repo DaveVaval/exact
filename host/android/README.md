@@ -1363,6 +1363,26 @@ On a TV:
 
 A drive with `--reader` restarts the app, and its `type … key ArrowDown` reaches the presenter, not Android's input. To test the real keys, send them with `adb shell input keyevent KEYCODE_DPAD_DOWN` while the drive waits on real time (`"clock +15000 real"`). `focusGuide`, the media keys and text entry with the TV's keyboard are not built.
 
+## Wear OS
+
+The same APK also installs on a Wear OS watch: the manifest declares the watch form factor not required, as it does
+the TV's, so it installs beside the phone and TV. Build it as for a phone, then install it on a watch emulator:
+
+```sh
+ANDROID_SERIAL=emulator-5554 bun exact.mjs android --abis x86_64
+ANDROID_SERIAL=emulator-5554 bun exact.mjs agent android "screenshot .exact/wear.png"
+```
+
+On a watch:
+
+- **No device fact is new.** A watch is a touch screen (`pointer: coarse`, `hover: none`) whose launcher sets no UI
+  mode the reader would take as another device's: the page is the display's dp size, 240×240 on the 480-pixel,
+  320-dpi emulator (`Device.scale` special-cases only a TV, so a watch keeps Android's density).
+- **Still the phone's answers:** the reader draws what the phone's would; round screens keep content in their
+  corners the author's job (no corner insets are told), and ambient mode, wrist gestures and complication or tile
+  surfaces are not built. `app.json`'s `host.android.launchImage` and launch colours show before the first frame as
+  on a phone.
+
 ## Still the benchmark's
 
 The cut was the smallest one. Left in the reader:

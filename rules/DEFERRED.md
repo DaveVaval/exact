@@ -794,6 +794,17 @@ commands, writes on the location (`todo add milk`), and printing a GUI app
   on an Android TV, driven by the remote's D-pad, Select and Back. No take was
   named; the ruling stands as its own waiver until Charlie names one.
 
+  **Expanded (the maintainer's agent, 2026-11-30, by the maintainer's
+  request: "adapt the framework to allow for building wearOs apps"):** Wear OS
+  is admitted the same way, another variant of the Android host: the same APK,
+  whose manifest declares the watch form factor not required as it does the
+  TV's, so it installs beside the phone and TV. A watch needs no device fact
+  today: it is a touch screen, and its page is the display's dp size, where a
+  TV is `pointer: none` at 1080 CSS pixels tall. The consumer is
+  `apps/wearos-exact`, hello world on a Wear OS emulator. Still out: corner
+  insets for round screens, ambient mode, wrist gestures, and complication or
+  tile surfaces, each until a consumer asks.
+
 Every surface multiplies the sweep, the presenter count, and the number of ways one
 change can break.
 

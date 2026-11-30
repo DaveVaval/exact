@@ -1,0 +1,22 @@
+{
+  "host": {
+    "web": {},
+    "android": {}
+  },
+  "deploy": {
+    "store": {
+      "web": "0"
+    }
+  },
+  "$schema": "../../scripts/app.schema.json",
+  "name": "Wearos Exact",
+  "short_name": "Wearos Exact",
+  "id": "com.example.wearos-exact-583def",
+  "start_url": "/",
+  "display": "standalone",
+  "app": {
+    "id": "com.example.wearos-exact-583def",
+    "name": "Wearos Exact"
+  },
+  "rust": { "data": { "crate": "wearos-exact-data", "type": "wearos_exact_data::WearosExact", "source": "wearos_exact_data::WearosExact" } }
+}

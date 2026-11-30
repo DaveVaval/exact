@@ -1,0 +1,7 @@
+// Wearos Exact: the view. Colours, fonts and sizes are left unsaid, so each
+// platform supplies its own; on a watch that is the reader's, over the whole
+// 240-point screen.
+component WearosExact
+  view
+    column testId="root" display="flex" align-items="center" justify-content="center" width="100%" height="100%"
+      text "Hello world" testId="greeting"
