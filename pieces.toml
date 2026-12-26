@@ -683,6 +683,7 @@ grow = [
   [30, "A web page has to know when an answer is current whatever way it draws, and to compare arguments that come from another answer"],
   [35, "Open a page whatever parameters other sites add to its address. An address such as `/a?_gl=abc` did not open its page."],
   [31, "A swipe can take its knee from the width of its element, which each host has to measure before a contact begins"],
+  [21, "`exact check web` plans the development page too, and an image takes a symbol's name from a record or a state."],
 ]
 
 [[piece]]
@@ -4698,6 +4699,7 @@ interface = "contract/validate/src/lib.rs"
 ceiling = 900
 grow = [
   [2, "`exact verify` accepts a call of a local module's operation that answers nothing."],
+  [29, "`exact verify` reads a localized text as the compiler does, so an app with several languages is not reported as compiled wrongly."],
   [5, "An app can learn how each scrollIntoView ended. No platform event says that for a reveal through several scroll views, so the engine gives each call a ticket and each Apple host measures the reveal until it is over."],
 ]
 
