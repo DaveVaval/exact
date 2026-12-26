@@ -147,6 +147,7 @@
     "keeps-covered-backing",
     "keeps-dialog-stack-private",
     "keeps-failure",
+    "keeps-first-action-button",
     "keeps-inactive-dialog",
     "keeps-outgoing-backing",
     "keeps-outlet",
@@ -254,6 +255,24 @@
   ],
   "patches": [
     {
+      "file": "../accessibility/AccessActions.swift",
+      "seeds": [
+        "keeps-first-action-button"
+      ],
+      "infrastructure": false,
+      "find": "  private var owners = Set<UInt32>()\n",
+      "replace": "  private var owners = Set<UInt32>()\n  private var first: [UInt32: [UInt32]] = [:]\n"
+    },
+    {
+      "file": "../accessibility/AccessActions.swift",
+      "seeds": [
+        "keeps-first-action-button"
+      ],
+      "infrastructure": false,
+      "find": "      let buttons = Self.buttons(id, in: scene)\n",
+      "replace": "      var buttons = Self.buttons(id, in: scene)\n      if host.seeded(\"keeps-first-action-button\") {\n        buttons = first[id] ?? buttons\n        first[id] = buttons\n      }\n"
+    },
+    {
       "file": "../accessibility/Accessibility.swift",
       "seeds": [
         "visits-retained-inert-gates",
@@ -360,8 +379,8 @@
         "region-flattens"
       ],
       "infrastructure": false,
-      "find": "          }\n          if let access = role.access, !access.element {\n",
-      "replace": "          }\n          #if LANDMARKS\n            // https://developer.apple.com/documentation/uikit/uiaccessibilitycontainertype/landmark\n            if role == .region && seeded(\"region-flattens\") { return children() }\n          #endif\n          if let access = role.access, !access.element {\n"
+      "find": "          if let access = role.access, !access.element, !passive {\n",
+      "replace": "          #if LANDMARKS\n            // https://developer.apple.com/documentation/uikit/uiaccessibilitycontainertype/landmark\n            if role == .region && seeded(\"region-flattens\") { return children() }\n          #endif\n          if let access = role.access, !access.element, !passive {\n"
     },
     {
       "file": "../accessibility/Accessibility.swift",
