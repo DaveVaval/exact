@@ -2166,6 +2166,7 @@ grow = [
   [7, "Move three groups out of files near the line limit. Three files stand within 21 lines of the 1,500 that a source file may have, so the next change to any of them would fail the gate."],
   [247, "An app can learn how each scrollIntoView ended. No platform event says that for a reveal through several scroll views, so the engine gives each call a ticket and each Apple host measures the reveal until it is over."],
   [50, "The iPad tab bar can turn into a sidebar, and each tab keeps its screens while the tabs beside it change."],
+  [55, "Cut an iOS box shadow off at the border of its box, so that a ring or a glass card keeps what is behind it visible (LLP 1258.003 D2)."],
   [7, "Move three more groups out of files near the line limit."],
   [2, "A box with a swipe gesture moves under a click-drag on macOS and sends its action, and apps without one link none of it"],
   [5, "The device table feeds the module grants of both Apple hosts, with a Bluetooth row, its background rule and a test for each host."],
